@@ -17,7 +17,7 @@ typedef int socket_t;
 #define SOCKET_ERROR (-1)
 #define CLOSESOCKET close
 #endif
-
+#include <cstdlib>
 #include <iostream>
 #include <fstream>
 #include <sstream>
@@ -30,7 +30,8 @@ typedef int socket_t;
 #include <cctype>
 using namespace std;
 
-const int N=8, INF=1000000000, PORT=8080;
+const int N=8, INF=1000000000;
+int PORT = 8080;
 const string LOC[N]={"City Center","University","Main Hospital","Shopping Mall","Airport","Bus Station","Police Station","Railway Station"};
 
 string lowerText(string s){ for(size_t i=0;i<s.size();++i)s[i]=(char)tolower((unsigned char)s[i]); return s; }
@@ -185,6 +186,8 @@ string handle(string method,string path,string body){
 }
 
 int main(){
+    const char* envPort = getenv("PORT");
+if (envPort) PORT = atoi(envPort);
 #ifdef _WIN32
     WSADATA wsa;if(WSAStartup(MAKEWORD(2,2),&wsa)!=0){cerr<<"Winsock startup failed.\n";return 1;}
 #endif
